@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham A. Pawar — Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1B2D;
+    --bg-alt:#142340;
+    --line:#2A4068;
+    --line-soft:#1D3052;
+    --text:#E8EDF4;
+    --text-muted:#8DA3C0;
+    --accent:#FFB454;
+    --accent-soft:#3A2D17;
+    --ok:#6FE3C4;
+    --radius:3px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-attachment: fixed;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:0 28px;}
+  a{color:var(--accent); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    color:var(--accent);
+    text-transform:uppercase;
+  }
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; font-weight:600; letter-spacing:-0.01em;}
+
+  /* HEADER */
+  header{
+    padding:90px 0 70px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .schema-tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--ok);
+    border:1px solid var(--line);
+    background:var(--bg-alt);
+    padding:4px 10px;
+    border-radius:var(--radius);
+    margin-bottom:22px;
+  }
+  .schema-tag::before{content:"● "; color:var(--ok);}
+  h1.name{
+    font-size:clamp(2.6rem, 6vw, 4.4rem);
+    line-height:1.05;
+    margin-bottom:14px;
+  }
+  .role-line{
+    font-size:1.15rem;
+    color:var(--text-muted);
+    margin-bottom:28px;
+    max-width:560px;
+  }
+  .role-line .hl{color:var(--text); font-weight:500;}
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .contact-row a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    color:var(--text);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:var(--radius);
+    background:var(--bg-alt);
+    transition:border-color .15s, color .15s;
+  }
+  .contact-row a:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+    text-decoration:none;
+  }
+
+  section{padding:64px 0; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .section-head{margin-bottom:34px;}
+  .section-head h2{font-size:1.8rem; margin-top:8px;}
+
+  /* ABOUT */
+  .about-text{
+    max-width:680px;
+    font-size:1.05rem;
+    color:#CBD6E6;
+  }
+
+  /* SKILLS */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .skill-block{
+    background:var(--bg);
+    padding:20px 22px;
+  }
+  .skill-block .field-name{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:10px;
+  }
+  .skill-block .chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    padding:3px 8px;
+    border-radius:var(--radius);
+    color:var(--text);
+  }
+
+  /* PROJECTS — schema table cards */
+  .project{
+    border:1px solid var(--line);
+    background:var(--bg-alt);
+    border-radius:var(--radius);
+    margin-bottom:28px;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .project.is-visible{opacity:1; transform:translateY(0);}
+  .project-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+    padding:16px 22px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    flex-wrap:wrap;
+  }
+  .project-head .tbl{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.95rem;
+    color:var(--ok);
+  }
+  .project-head .tbl .kw{color:var(--text-muted);}
+  .project-stack{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--text-muted);
+  }
+  table.row-data{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.92rem;
+  }
+  table.row-data th{
+    text-align:left;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    padding:10px 22px 8px;
+    border-bottom:1px solid var(--line);
+  }
+  table.row-data td{
+    padding:11px 22px;
+    border-bottom:1px solid var(--line-soft);
+    vertical-align:top;
+    color:#D7DFEC;
+  }
+  table.row-data tr:last-child td{border-bottom:none;}
+  table.row-data td.metric{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--accent);
+    white-space:nowrap;
+    font-weight:600;
+    width:120px;
+  }
+
+  /* EDUCATION / TIMELINE */
+  .timeline{position:relative; padding-left:26px;}
+  .timeline::before{
+    content:"";
+    position:absolute; left:5px; top:6px; bottom:6px;
+    width:1px; background:var(--line);
+  }
+  .tl-item{position:relative; margin-bottom:26px;}
+  .tl-item::before{
+    content:"";
+    position:absolute; left:-26px; top:5px;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent);
+  }
+  .tl-item h3{font-size:1.05rem; margin-bottom:4px;}
+  .tl-item .meta{font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;}
+  .tl-item p{color:#CBD6E6; font-size:0.95rem;}
+
+  .two-col{display:grid; grid-template-columns:1.2fr 1fr; gap:48px;}
+  @media (max-width:760px){ .two-col{grid-template-columns:1fr; gap:36px;} }
+
+  /* CONTACT FOOTER */
+  footer{padding:70px 0 80px;}
+  .conn-string{
+    font-family:'IBM Plex Mono', monospace;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 26px;
+    font-size:0.92rem;
+    color:var(--text-muted);
+    overflow-x:auto;
+    margin-bottom:30px;
+  }
+  .conn-string .k{color:var(--ok);}
+  .conn-string .v{color:var(--text);}
+  footer .links{display:flex; flex-wrap:wrap; gap:10px;}
+  footer .links a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    border:1px solid var(--line);
+    padding:9px 16px;
+    border-radius:var(--radius);
+    background:var(--bg-alt);
+    color:var(--text);
+  }
+  footer .links a:hover{border-color:var(--accent); color:var(--accent); text-decoration:none;}
+  footer .copyright{margin-top:36px; font-size:0.8rem; color:var(--text-muted); font-family:'IBM Plex Mono', monospace;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation:none !important;}
+    .project{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="schema-tag">status: open to opportunities</div>
+    <h1 class="name">Shubham A. Pawar</h1>
+    <p class="role-line">
+      <span class="hl">Backend Developer</span> specializing in Java &amp; Spring Boot —
+      building layered, scalable systems on REST APIs, MySQL, and clean architecture. Based in Pune, India.
+    </p>
+    <div class="contact-row">
+      <a href="mailto:sp5430687@gmail.com">sp5430687@gmail.com</a>
+      <a href="https://github.com/ShubhamAPawar" target="_blank" rel="noopener">github.com/ShubhamAPawar</a>
+      <a href="https://linkedin.com/in/shubham-pawar-405970192" target="_blank" rel="noopener">linkedin.com/in/shubham-pawar</a>
+      <a href="tel:8446629914">8446629914</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="section-head">
+      <p class="eyebrow">// summary</p>
+      <h2>About</h2>
+    </div>
+    <p class="about-text">
+      Entry-level Java and Spring Boot developer with hands-on experience designing scalable backend systems
+      using Java, JDBC, and MySQL. Comfortable across RESTful API design, OOP principles, MVC architecture,
+      and microservices, with a focus on writing clean, maintainable code. Looking to contribute to large-scale
+      engineering teams working in agile environments.
+    </p>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <p class="eyebrow">// schema</p>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="field-name">Languages</div>
+        <div class="chips">
+          <span class="chip">Java (Core, OOP)</span>
+          <span class="chip">JavaScript (Basic)</span>
+          <span class="chip">Python (Basic)</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="field-name">Frameworks &amp; Libraries</div>
+        <div class="chips">
+          <span class="chip">Spring Boot</span>
+          <span class="chip">Spring MVC</span>
+          <span class="chip">Hibernate (JPA)</span>
+          <span class="chip">JDBC</span>
+          <span class="chip">J2EE</span>
+          <span class="chip">Java Swing</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="field-name">Architecture &amp; API</div>
+        <div class="chips">
+          <span class="chip">Microservices</span>
+          <span class="chip">RESTful APIs</span>
+          <span class="chip">MVC</span>
+          <span class="chip">Exception Handling</span>
+          <span class="chip">Auth &amp; AuthZ</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="field-name">Databases</div>
+        <div class="chips">
+          <span class="chip">MySQL</span>
+          <span class="chip">CRUD</span>
+          <span class="chip">Joins</span>
+          <span class="chip">Indexing</span>
+          <span class="chip">Query Optimization</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="field-name">Tools &amp; Platforms</div>
+        <div class="chips">
+          <span class="chip">Git</span>
+          <span class="chip">GitHub</span>
+          <span class="chip">Maven</span>
+          <span class="chip">Postman</span>
+          <span class="chip">IntelliJ IDEA</span>
+          <span class="chip">Eclipse</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="field-name">Testing &amp; Method</div>
+        <div class="chips">
+          <span class="chip">JUnit</span>
+          <span class="chip">Mockito</span>
+          <span class="chip">Agile</span>
+          <span class="chip">Scrum</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="field-name">CS Fundamentals</div>
+        <div class="chips">
+          <span class="chip">Data Structures &amp; Algorithms</span>
+          <span class="chip">Operating Systems</span>
+          <span class="chip">Computer Networking</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <p class="eyebrow">// queries</p>
+      <h2>Projects</h2>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <div class="tbl"><span class="kw">TABLE</span> library_management_system</div>
+        <div class="project-stack">Java · Spring Boot · JDBC · MySQL · Swing</div>
+      </div>
+      <table class="row-data">
+        <tr><th>field</th><th>value</th></tr>
+        <tr><td class="metric">architecture</td><td>Layered backend — Controller → Service → DAO, demonstrating strong separation of concerns.</td></tr>
+        <tr><td class="metric">records</td><td>Manages 500+ book records with full CRUD operations, user authentication, and borrowing logic.</td></tr>
+        <tr><td class="metric">+80%</td><td>Faster data retrieval after optimizing MySQL queries through indexing and restructuring.</td></tr>
+      </table>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <div class="tbl"><span class="kw">TABLE</span> office_vpn_system</div>
+        <div class="project-stack">Java · Spring Boot · J2EE · MySQL</div>
+      </div>
+      <table class="row-data">
+        <tr><th>field</th><th>value</th></tr>
+        <tr><td class="metric">purpose</td><td>Secure VPN prototype with Spring Boot–based authentication and multi-layer security checks.</td></tr>
+        <tr><td class="metric">−7%</td><td>Reduction in authentication failures through improved validation logic and secure session handling.</td></tr>
+        <tr><td class="metric">integrity</td><td>Maintains data integrity and secure communication across distributed office systems.</td></tr>
+      </table>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <div class="tbl"><span class="kw">TABLE</span> memory_game_application</div>
+        <div class="project-stack">Java · Swing · OOP · Collections</div>
+      </div>
+      <table class="row-data">
+        <tr><th>field</th><th>value</th></tr>
+        <tr><td class="metric">interface</td><td>Feature-rich Java Swing desktop app with multiple selectable game modes.</td></tr>
+        <tr><td class="metric">design</td><td>Modular, reusable components built with ArrayList and OOP design patterns.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="two-col">
+      <div>
+        <div class="section-head">
+          <p class="eyebrow">// record</p>
+          <h2>Education &amp; Certifications</h2>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <h3>B.E. — Electronics &amp; Telecommunication</h3>
+            <div class="meta">JSPM's Bhivarabai Sawant Institute of Technology and Research · Pune · 2024 · CGPA 7.72/10</div>
+          </div>
+          <div class="tl-item">
+            <h3>Java &amp; Advanced Java Certification</h3>
+            <div class="meta">CodeChef</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-head">
+          <p class="eyebrow">// activity</p>
+          <h2>Leadership</h2>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <h3>Co-Head, ETSA</h3>
+            <p>Led team initiatives, coordinated technical events, and mentored junior students.</p>
+          </div>
+          <div class="tl-item">
+            <h3>Member, IEEE Student Branch</h3>
+            <p>Engaged in technical workshops and collaborative engineering projects.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p class="eyebrow">// connect</p>
+    <h2 style="margin:8px 0 24px; font-size:1.8rem;">Get in touch</h2>
+    <div class="conn-string">
+      <span class="k">connection</span> = <span class="v">Pune, Maharashtra, India</span>;<br>
+      <span class="k">email</span> = <span class="v">sp5430687@gmail.com</span>;<br>
+      <span class="k">phone</span> = <span class="v">+91 84466 29914</span>;
+    </div>
+    <div class="links">
+      <a href="mailto:sp5430687@gmail.com">Send an email</a>
+      <a href="https://github.com/ShubhamAPawar" target="_blank" rel="noopener">View GitHub</a>
+      <a href="https://linkedin.com/in/shubham-pawar-405970192" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+    <p class="copyright">© 2026 Shubham A. Pawar. Built with Java-developer energy and a little HTML.</p>
+  </footer>
+</div>
+
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const projects = document.querySelectorAll('.project');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+    }, { threshold: 0.15 });
+    projects.forEach(p => obs.observe(p));
+  } else {
+    document.querySelectorAll('.project').forEach(p => p.classList.add('is-visible'));
+  }
+</script>
+
+</body>
+</html>
